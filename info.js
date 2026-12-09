@@ -751,6 +751,88 @@ let info = {
   ],
   portfolio_education:[
     {
+      name: "챗봇 자동화 실무 과정 (8개 과정)",
+      pictures: [
+        {
+          img: require("./src/assets/education/getsmart/chatbot-automation/01-rag-framework.png"),
+          title: "1/8 검색 증강 생성(RAG) 프레임워크 구조 이해"
+        },
+        {
+          img: require("./src/assets/education/getsmart/chatbot-automation/02-vector-db-embedding.png"),
+          title: "2/8 벡터 데이터베이스(Vector DB) 및 임베딩 개념"
+        },
+        {
+          img: require("./src/assets/education/getsmart/chatbot-automation/03-tool-calling.png"),
+          title: "3/8 AI 에이전트의 판단 로직과 도구 활용(Tool Calling)"
+        },
+        {
+          img: require("./src/assets/education/getsmart/chatbot-automation/04-langchain-workflow.png"),
+          title: "4/8 랭체인(LangChain) 아키텍처 및 워크플로우 설계"
+        },
+        {
+          img: require("./src/assets/education/getsmart/chatbot-automation/05-knowledge-chatbot.png"),
+          title: "5/8 내부 문서를 활용한 지식 기반 챗봇 구축"
+        },
+        {
+          img: require("./src/assets/education/getsmart/chatbot-automation/06-api-agent.png"),
+          title: "6/8 외부 API 연동을 통한 액션 수행 에이전트 개발"
+        },
+        {
+          img: require("./src/assets/education/getsmart/chatbot-automation/07-multi-agent.png"),
+          title: "7/8 멀티 에이전트 협업 시스템(Multi-Agent) 구현"
+        },
+        {
+          img: require("./src/assets/education/getsmart/chatbot-automation/08-evaluation-deployment.png"),
+          title: "8/8 챗봇 성능 평가 및 웹 서비스 배포"
+        }
+      ],
+      technologies: ["RAG", "Vector DB", "Tool Calling", "LangChain", "Multi-Agent"],
+      category: "AI · Chatbot",
+      date: "2026.10",
+      visit: "",
+      description: "GetSmart Academy의 챗봇 자동화 8개 과정을 수료했습니다.<br><br>" +
+          "<strong>교육 과정</strong><br>" +
+          "검색 증강 생성(RAG) 프레임워크 구조 이해<br>" +
+          "벡터 데이터베이스 및 임베딩 개념<br>" +
+          "AI 에이전트의 판단 로직과 도구 활용(Tool Calling)<br>" +
+          "랭체인 아키텍처 및 워크플로우 설계<br>" +
+          "내부 문서를 활용한 지식 기반 챗봇 구축<br>" +
+          "외부 API 연동을 통한 액션 수행 에이전트 개발<br>" +
+          "멀티 에이전트 협업 시스템 구현<br>" +
+          "챗봇 성능 평가 및 웹 서비스 배포<br><br>" +
+          "<strong>수료 정보</strong><br>수료일: 2026.10.26 · 총 교육시간: 4시간 2분"
+    },
+    {
+      name: "처음 배우는 생성형 AI 프로그램 개발 (LLM)",
+      pictures: [
+        {
+          img: require("./src/assets/education/getsmart/generative-ai-llm.png"),
+          title: "처음 배우는 생성형 AI 프로그램 개발 (LLM) 수료증"
+        }
+      ],
+      technologies: ["Generative AI", "LLM"],
+      category: "AI · LLM",
+      date: "2026.10",
+      visit: "",
+      description: "GetSmart Academy의 생성형 AI 프로그램 개발 입문 과정을 수료했습니다.<br><br>" +
+          "<strong>수료 정보</strong><br>수료일: 2026.10.27 · 교육시간: 2시간 53분"
+    },
+    {
+      name: "New! ChatGPT 활용법 완벽 가이드",
+      pictures: [
+        {
+          img: require("./src/assets/education/getsmart/chatgpt-guide.png"),
+          title: "New! ChatGPT 활용법 완벽 가이드 수료증"
+        }
+      ],
+      technologies: ["ChatGPT", "Generative AI"],
+      category: "AI · ChatGPT",
+      date: "2026.10",
+      visit: "",
+      description: "GetSmart Academy의 ChatGPT 활용 교육 과정을 수료했습니다.<br><br>" +
+          "<strong>수료 정보</strong><br>수료일: 2026.10.26 · 교육시간: 8시간 40분"
+    },
+    {
       name: "RAG를 활용한 LLM Application 개발 (feat. LangChain)",
       pictures: [
         {img: require("./src/assets/education/getsmart/rag-llm-certificate-redacted.png")}

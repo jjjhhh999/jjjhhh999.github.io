@@ -68,9 +68,11 @@ export default defineComponent({
 img {
   border-top-left-radius: 7px;
   border-top-right-radius: 7px;
-  max-width: 100%;
-  max-height: 100%;
-  object-fit: cover;
+  background-color: #fff;
+  height: 100%;
+  object-fit: contain;
+  padding: 0.75rem;
+  width: 100%;
 }
 
 .img-div img {

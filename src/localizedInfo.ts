@@ -167,7 +167,39 @@ const awardTranslations = [
   { name: "Inbus — 2016 Outstanding Employee Award", title: "Inbus — 2016 Outstanding Employee Award", date: "2016.06", description: "2016 Outstanding Employee Award" },
 ];
 
-const educationTranslations = [
+type EducationTranslation = {
+  name: string;
+  date?: string;
+  description?: string;
+  pictureTitles?: string[];
+};
+
+const educationTranslations: EducationTranslation[] = [
+  {
+    name: "Chatbot Automation Program (8 Modules)",
+    date: "2026.10",
+    description: "Completed eight GetSmart Academy modules covering RAG, vector databases and embeddings, tool calling, LangChain workflows, knowledge-based chatbots, API-connected agents, multi-agent collaboration, evaluation, and web deployment. Total training time: 4 hours 2 minutes; completed October 26, 2026.",
+    pictureTitles: [
+      "1/8 Understanding the RAG Framework",
+      "2/8 Vector Databases and Embeddings",
+      "3/8 Agent Decision Logic and Tool Calling",
+      "4/8 LangChain Architecture and Workflow Design",
+      "5/8 Building a Knowledge-based Chatbot with Internal Documents",
+      "6/8 Building an Action Agent with External APIs",
+      "7/8 Implementing a Multi-Agent Collaboration System",
+      "8/8 Chatbot Evaluation and Web Deployment",
+    ],
+  },
+  {
+    name: "Introduction to Generative AI Application Development (LLM)",
+    date: "2026.10",
+    description: "Completed GetSmart Academy training on introductory generative AI application development. Training time: 2 hours 53 minutes; completed October 27, 2026.",
+  },
+  {
+    name: "Complete Guide to Using ChatGPT",
+    date: "2026.10",
+    description: "Completed GetSmart Academy training on practical ChatGPT use. Training time: 8 hours 40 minutes; completed October 26, 2026.",
+  },
   { name: "Building LLM Applications with RAG (LangChain)", date: "2026.08", description: "Completed GetSmart Academy training on building LLM applications with RAG, including document processing, embedding, retrieval, and LangChain-based generation." },
   { name: "Build Your Own AWS Cloud Infrastructure — Fundamentals", date: "2025.01", description: "AWS architecture fundamentals, core services, detailed features, and configuration options." },
   { name: "AWS Certified Solutions Architect — Associate Preparation", date: "2024.10", description: "Preparation course for the AWS Certified Solutions Architect — Associate certification." },
@@ -281,14 +313,17 @@ const englishInfo = {
     };
   }),
   portfolio_education: info.portfolio_education.map((item, index) => {
-    const translation = educationTranslations[index];
+    const translation: EducationTranslation = educationTranslations[index] ?? {
+      name: item.name,
+    };
+    const { pictureTitles = [], ...translationFields } = translation;
 
     return {
       ...item,
-      ...translation,
-      pictures: item.pictures?.map((picture) => ({
+      ...translationFields,
+      pictures: item.pictures?.map((picture, pictureIndex) => ({
         ...picture,
-        title: translation?.name ?? item.name,
+        title: pictureTitles[pictureIndex] ?? translation.name,
       })),
     };
   }),
