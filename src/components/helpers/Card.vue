@@ -23,19 +23,17 @@
         <p class="title3 card-summary m-0">
           {{ summaryText(portfolio.description) }}
         </p>
-        <div v-if="portfolio.technologies?.length" class="tech-list">
+        <div v-if="portfolio.technologies?.length" class="tech-list d-flex flex-wrap gap-2">
           <span
             v-for="tech in portfolio.technologies.slice(0, 6)"
             :key="tech"
-            class="badge me-2 mb-2"
-            :class="{ 'bg-dark4': nightMode }"
+            class="badge tech-badge"
           >
             {{ tech }}
           </span>
           <span
             v-if="portfolio.technologies.length > 6"
-            class="badge me-2 mb-2 tech-more"
-            :class="{ 'bg-dark4': nightMode }"
+            class="badge tech-badge"
           >
             +{{ portfolio.technologies.length - 6 }}
           </span>
@@ -143,12 +141,30 @@ export default defineComponent({
 }
 
 .tech-list {
+  align-content: flex-start;
+  align-items: flex-start;
   margin-top: 0.75rem;
   min-height: 3.5rem;
 }
 
-.tech-more {
-  opacity: 0.8;
+.tech-badge {
+  background-color: #e9f0f4;
+  border: 1px solid #d5e2e9;
+  border-radius: 6px;
+  color: #244054;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  line-height: 1.35;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  padding: 0.275rem 0.625rem;
+  white-space: normal;
+}
+
+.pcard-dark .tech-badge {
+  background-color: #2b404e;
+  border-color: #435a69;
+  color: #e0edf5;
 }
 
 .card-actions {
@@ -216,13 +232,6 @@ export default defineComponent({
   font-weight: 400;
 }
 
-.badge {
-  background-color: rgb(211, 227, 233);
-  transition: all 0.5s;
-  font-weight: 500;
-  font-size: 13px;
-}
-
 .btn {
   border-color: #669db3ff;
   color: #669db3ff;
@@ -244,7 +253,4 @@ export default defineComponent({
   background-color: rgb(82, 82, 82);
 }
 
-.bg-dark4 {
-  background-color: #494e55 !important;
-}
 </style>

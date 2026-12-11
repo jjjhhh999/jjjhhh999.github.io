@@ -6,126 +6,55 @@ const portfolioTranslations = [
     category: "HR Platform Modernization · API Integration · CI/CD",
     date: "2026.11.01 – Present",
     description: `
-      <p>Modernized the Daou Data HR platform back end, standardized external-system integrations, and established a deployment architecture designed for service continuity. I refined HR APIs on Java 21 and Spring Boot 3.4, integrated PC OFF, Daou Office, and SECOM through REST APIs, and applied Jenkins and Nginx-based blue-green deployment across two application instances.</p>
+      <p>On the Daou Data HR project, I worked on the HR APIs, integrations with PC OFF, Daou Office, and SECOM, and the deployment setup.</p>
 
-      <h4>Responsibilities and key implementation</h4>
-      <div class="architecture-grid">
-        <section class="architecture-module">
-          <h5>Deployment architecture</h5>
-          <p class="module-purpose">CI/CD designed for service continuity</p>
-          <ul>
-            <li>Built and deployed the HR application and external REST API as separate Jenkins pipeline targets</li>
-            <li>Deployed releases to the idle instance and switched Nginx routing after startup verification</li>
-            <li>Configured blue-green deployment by alternating two application instances</li>
-            <li>Refined development and production profiles and instance-aware logging</li>
-          </ul>
-        </section>
-        <section class="architecture-module">
-          <h5>External integrations</h5>
-          <p class="module-purpose">Consistent attendance and organization interfaces</p>
-          <ul>
-            <li>Integrated attendance data between the PC OFF and HR systems</li>
-            <li>Integrated HR data with Daou Office groupware</li>
-            <li>Implemented bulk receipt, validation, and per-record results for SECOM attendance events</li>
-            <li>Applied received SECOM events to HR attendance records through scheduled processing</li>
-          </ul>
-        </section>
-        <section class="architecture-module">
-          <h5>API operational quality</h5>
-          <p class="module-purpose">Security, traceability, and error-handling standards</p>
-          <ul>
-            <li>Applied API authentication with Spring Security and JWT</li>
-            <li>Standardized request validation and success or failure response envelopes</li>
-            <li>Recorded inbound processing results and exceptions with trace identifiers</li>
-            <li>Published interface specifications through Swagger and OpenAPI</li>
-          </ul>
-        </section>
-      </div>
+      <h4>Attendance and groupware integrations</h4>
+      <p>I connected attendance data from PC OFF and HR data from Daou Office through REST APIs. For SECOM, I built an endpoint that accepts attendance records in batches, validates each record, and returns individual results. I also set up a scheduled job to apply the received records to the HR system.</p>
 
-      <h4>Deployment and integration flow</h4>
-      <ol class="process-list">
-        <li><span><strong>Separate builds</strong>Jenkins creates independent artifacts for the UI application and external REST API</span></li>
-        <li><span><strong>Idle-instance deployment</strong>The active instance remains available while the new release is installed on the idle instance</span></li>
-        <li><span><strong>Verification and switch</strong>Nginx routing changes after the new instance passes startup verification</span></li>
-        <li><span><strong>API ingestion</strong>External requests are authenticated and validated against required fields and business rules</span></li>
-        <li><span><strong>Domain update and tracing</strong>Validated data is applied to the HR domain with per-record results and processing history</span></li>
-      </ol>
+      <h4>API authentication and troubleshooting</h4>
+      <p>I added Spring Security and JWT authentication and standardized request validation and response formats. I logged trace IDs so an integration error could be followed from the request through processing, and documented the interfaces in Swagger.</p>
 
-      <p class="architecture-note"><strong>Design decision</strong> The user-facing application and external-integration process are separated to contain failures, while the active instance continues serving requests during deployment. System-specific differences are absorbed at the API boundary, with common authentication, validation, response, and logging standards improving maintainability and operational traceability.</p>`,
+      <h4>Deployment without taking the old instance offline</h4>
+      <p>I split the HR application and external API into separate Jenkins build and deployment jobs. Each release goes to the standby instance first; Nginx switches traffic only after it starts successfully. I also separated development and production settings and tagged logs by instance to make it easier to see which one produced an error.</p>`,
   },
   {
     name: "Dorothy — Enterprise AI Chatbot Platform",
     category: "Enterprise AI Chatbot · RAG Search",
     date: "2026.07 – Present",
     description: `
-      <p>I am improving an existing enterprise chatbot by adding document search and LLM-based answers. Administrators can upload files or collect groupware posts, review the extracted content, and release approved documents to test and production services. When a user asks a question, the system combines semantic and keyword search, builds an answer from the selected documents, and shows the source material used for that answer.</p>
+      <p>I'm adding internal document search and answers to the existing Dorothy chatbot. My work has covered document management, the search and answer back end, and connecting the chat UI to the original sources.</p>
 
-      <h4>What I built</h4>
-      <div class="architecture-grid">
-        <section class="architecture-module">
-          <h5>Admin</h5>
-          <p class="module-purpose">Manage documents from upload to release</p>
-          <ul>
-            <li>Upload files and collect groupware posts and attachments</li>
-            <li>Extract text from PDF and DOCX files and process scanned documents with OCR</li>
-            <li>Split documents into searchable chunks and create embeddings</li>
-            <li>Review, approve, test, and release document changes</li>
-            <li>Manage LLM providers, models, and encrypted API keys</li>
-          </ul>
-        </section>
-        <section class="architecture-module">
-          <h5>Search and answer server</h5>
-          <p class="module-purpose">Find related documents and create answers</p>
-          <ul>
-            <li>Search documents with FAISS vectors and BM25 keywords</li>
-            <li>Combine results with RRF and reorder them with a reranker</li>
-            <li>Stop answer generation when there is not enough related material</li>
-            <li>Connect Claude, OpenAI, Gemini, and Ollama</li>
-            <li>Save conversations and return the sources used in each answer</li>
-          </ul>
-        </section>
-        <section class="architecture-module">
-          <h5>User chatbot</h5>
-          <p class="module-purpose">Ask questions, reopen conversations, and check sources</p>
-          <ul>
-            <li>Build the chatbot UI with React and TypeScript</li>
-            <li>Authenticate users with JWT and load services available to their company</li>
-            <li>Create, rename, delete, and reopen conversations</li>
-            <li>Show source lists, PDF pages, and PDF or Word previews</li>
-            <li>Display loading, error, and retry states</li>
-          </ul>
-        </section>
-      </div>
+      <h4>From document upload to release</h4>
+      <p>I built file upload and collection for groupware posts and attachments. The pipeline extracts text from PDF and Word files, runs OCR on scanned pages, and splits the text into chunks for embedding. Documents go through review and approval before being released to test and production.</p>
 
-      <h4>How a question becomes an answer</h4>
-      <ol class="process-list">
-        <li><span><strong>Add documents</strong>Upload files or collect groupware posts and attachments.</span></li>
-        <li><span><strong>Extract content</strong>Read PDF and DOCX text and apply OCR to scanned documents.</span></li>
-        <li><span><strong>Review and release</strong>Check the extracted content, test it, and release approved changes.</span></li>
-        <li><span><strong>Search</strong>Use vector and keyword search to find documents related to the question.</span></li>
-        <li><span><strong>Sort results</strong>Merge overlapping results and move the closest documents to the top.</span></li>
-        <li><span><strong>Create the answer</strong>Call the selected LLM only when the search results provide enough context.</span></li>
-        <li><span><strong>Show sources</strong>Display the answer together with the referenced documents, pages, and original files.</span></li>
-      </ol>
+      <h4>Finding the right documents</h4>
+      <p>I combined FAISS vector search and BM25 keyword search using RRF, then reranked the results. If there isn't enough relevant material, the system doesn't generate an answer. I also integrated Claude, OpenAI, Gemini, and Ollama and added admin controls for model settings, with API keys stored encrypted.</p>
 
-      <p class="architecture-note"><strong>What mattered during implementation</strong> I kept document management separate from search and answer generation so that the two areas could change independently. I also added a relevance check to avoid producing a confident-looking answer from weak search results, and made the source documents available so users can verify the answer themselves.</p>`,
+      <h4>Chat and source previews</h4>
+      <p>I connected the React and TypeScript chat UI to the back end, including JWT authentication, company-specific service access, and the ability to create, rename, and reopen conversations. Users can check which document and page an answer used and open the PDF or Word source. I also added loading indicators, error messages, and a retry option.</p>`,
   },
   {
     name: "iM Financial Group (Daegu Bank) HR System — Application Architect",
     date: "2026.06 – Present",
-    description:
-      "Serving as the Application Architect for a financial-sector HR system, covering system design, development and production environments, and application delivery.<br><br>" +
-      "<strong>Application Architecture</strong><br>Designed the application structure with Java 21 and Spring Boot 3.4, including Spring Security and JWT authentication and a Spring Data JPA, Hibernate, and QueryDSL data-access stack.<br><br>" +
-      "<strong>Middleware & Operations</strong><br>Configured WebtoB and JEUS environments and supported Active-Standby deployment across production and standby servers.<br><br>" +
-      "<strong>Source Control & Delivery Automation</strong><br>Established GitHub-based collaboration and automated configuration and deployment with GitHub Actions, Jenkins, Docker Compose, and Docker Hub.",
+    description: `
+      <p>I'm the Application Architect on the iM Financial Group HR project, responsible for the application structure, authentication, and the development and production setup.</p>
+
+      <h4>Application structure and authentication</h4>
+      <p>I designed the application around Java 21 and Spring Boot 3.4, added Spring Security with JWT, and set up JPA and QueryDSL for data access.</p>
+
+      <h4>Production servers and deployment</h4>
+      <p>I configured WebtoB and JEUS for development and production and supported deployment to an active and a standby server. We used GitHub for source control; I connected GitHub Actions, Jenkins, Docker Compose, and Docker Hub to automate configuration and deployment.</p>`,
   },
   {
     name: "Hyundai Hi-Life Loss Adjusting HR Solution Implementation",
-    description:
-      "Implemented an integrated HR solution and helped stabilize the project by quickly understanding the product architecture and HR processes.<br><br>" +
-      "<strong>Domain & System Analysis</strong><br>Analyzed the existing solution and HR workflows, stabilized the initial environment, and improved assigned features.<br><br>" +
-      "<strong>Development Standards & Collaboration</strong><br>Refined coding conventions and development guidelines and led Scrum-based schedule and issue management.<br><br>" +
-      "<strong>Schedule & Quality</strong><br>Completed major work ahead of schedule to secure time for verification and improvement.",
+    description: `
+      <p>On the Hyundai Hi-Life HR implementation, I developed assigned HR features and helped set the team's development practices early in the project.</p>
+
+      <h4>Working with the existing system</h4>
+      <p>I started by tracing the existing application and HR workflows, then helped stabilize the initial environment and improve the features assigned to me. The stack included Java 17, Spring Boot, JWT, JPA, and QueryDSL.</p>
+
+      <h4>Team practices and deployment</h4>
+      <p>I updated coding conventions and development guides and used Scrum to share schedules and track issues. I finished key tasks early to leave time for verification and worked with the Azure development and deployment setup, using GitHub Actions, Jenkins, and Docker.</p>`,
   },
   {
     name: "Enterprise Expense & E-Voucher Solution Productization",
@@ -135,26 +64,26 @@ const portfolioTranslations = [
       "<strong>Architecture & Delivery</strong><br>Designed the domain model, implemented Spring Security and JWT authentication, JPA mappings, and QueryDSL queries, and built automated delivery for AWS and on-premises environments.<br><br>" +
       "<strong>External Integrations</strong><br>Integrated NAVER CLOVA OCR, Kakao Maps, exchange-rate data, and enterprise systems.",
   },
-  { name: "ILJIN Electric Electronic Voucher System", description: "Implemented an enterprise expense solution covering evidence management, voucher processing, and expense workflows." },
-  { name: "Daewoo Lucoms After-Sales Service System", description: "Implemented customer request intake, processing-status tracking, and automated notifications." },
-  { name: "POSCO MC Materials Electronic Voucher System", description: "Implemented an enterprise expense solution covering evidence management and electronic voucher processing." },
-  { name: "ILJIN Electric Quotation Management System", description: "Implemented an enterprise logistics solution for design, manufacturing-cost calculation, electronic bidding, transportation, and settlement." },
-  { name: "Alpinion Medical Systems Electronic Voucher System", description: "Implemented an enterprise expense solution covering evidence management and electronic voucher processing." },
-  { name: "ILJIN Steel Integrated Production Management System", description: "Built a centralized system spanning sales orders, production planning, work orders, production results, and operational analysis." },
-  { name: "HK Global Executive Information System (EIS)", description: "Built a cloud-based real-time executive information system and integrated the Billboard chart library." },
-  { name: "HK Global e-Po System", description: "Built a cloud-based real-time e-Po system." },
-  { name: "ILJIN Steel Logistics Cost Settlement System", description: "Built a web-based logistics settlement system for internal users and logistics partners, including ERP settlement interfaces." },
-  { name: "KOEM E-Certificate Service Enhancement", description: "Enhanced a public-facing certificate service and implemented additional information-processing requests." },
-  { name: "Year-End Tax Settlement Version Update", category: "Algorithm", description: "Updated year-end tax settlement rules and tax-law logic across product versions." },
-  { name: "Lotte Global Logistics Integrated HR System", description: "Served as development PL and designed and implemented HR, recruiting, and training modules." },
-  { name: "Woori Credit Information Corporate Card Integration", description: "Implemented BC Card data integration." },
-  { name: "Korea Foundation HR System Enhancement", description: "Implemented blind recruitment, web-accessibility certification requirements, and additional application fields." },
-  { name: "Year-End Tax Settlement Update", description: "Updated year-end tax settlement rules and tax-law logic across product versions." },
-  { name: "KOMSCO Performance Evaluation System", description: "Built an employee performance evaluation and appraisal system." },
-  { name: "Foodpolis SmileEDI E-Tax Invoice Integration", description: "Integrated electronic tax invoices with SmileEDI." },
-  { name: "Korea Foundation HR System Enhancement", description: "Built and enhanced payroll and recruitment systems." },
-  { name: "ZARA HR Attendance Management Enhancement", description: "Enhanced shift and attendance scheduling for employees and part-time staff." },
-  { name: "Lotte Chilsung Integrated HR System", description: "Implemented HR modules including employee welfare, social insurance, and tuition assistance." },
+  { name: "ILJIN Electric Electronic Voucher System", description: "I worked on ILJIN Electric's electronic voucher system, bringing expense evidence and voucher processing into one workflow." },
+  { name: "Daewoo Lucoms After-Sales Service System", description: "I built request intake, status tracking, and automatic notifications for the after-sales team." },
+  { name: "POSCO MC Materials Electronic Voucher System", description: "This project moved expense evidence and voucher processing into an electronic voucher system for POSCO MC Materials." },
+  { name: "ILJIN Electric Quotation Management System", description: "I worked on ILJIN Electric's quotation management system. It covered design and manufacturing costs, along with logistics bidding, transport management, and settlement." },
+  { name: "Alpinion Medical Systems Electronic Voucher System", description: "I worked on a system that lets Alpinion Medical manage expense evidence and electronic vouchers in one place." },
+  { name: "ILJIN Steel Integrated Production Management System", description: "The integrated production system brought sales orders, production plans, work orders, and results into one place so teams could track and analyze progress." },
+  { name: "HK Global Executive Information System (EIS)", description: "I built a cloud-based system for viewing executive reports in real time and used Billboard charts to display the data." },
+  { name: "HK Global e-Po System", description: "I built HK Global's e-Po system on a cloud platform so users could check the current status in real time." },
+  { name: "ILJIN Steel Logistics Cost Settlement System", description: "I built a web-based system for internal staff and logistics partners to share settlement information, with an interface to send settlement results to the ERP system." },
+  { name: "KOEM E-Certificate Service Enhancement", description: "I updated KOEM's public-facing electronic certificate service and added support for information-processing requests." },
+  { name: "Year-End Tax Settlement Version Update", category: "Algorithm", description: "I updated the year-end tax rules across supported product versions." },
+  { name: "Lotte Global Logistics Integrated HR System", description: "I served as development lead for the integrated HR system and designed and built the HR, recruiting, and training modules." },
+  { name: "Woori Credit Information Corporate Card Integration", description: "I connected BC Card data to the corporate card system." },
+  { name: "Korea Foundation HR System Enhancement", description: "I updated the recruiting system for blind hiring, added application fields, and implemented changes required for web accessibility certification." },
+  { name: "Year-End Tax Settlement Update", description: "I applied the revised year-end tax rules to the relevant system versions." },
+  { name: "KOMSCO Performance Evaluation System", description: "I worked on a system for recording and managing employee performance reviews." },
+  { name: "Foodpolis SmileEDI E-Tax Invoice Integration", description: "I built the integration that passes electronic tax invoice data to SmileEDI." },
+  { name: "Korea Foundation HR System Enhancement", description: "I built and improved payroll and recruiting features for the Korea Foundation's HR system." },
+  { name: "ZARA HR Attendance Management Enhancement", description: "I improved the attendance system so staff schedules and part-time shifts could be managed separately." },
+  { name: "Lotte Chilsung Integrated HR System", description: "I built HR features for employee welfare, social insurance, and tuition assistance." },
 ];
 
 const awardTranslations = [

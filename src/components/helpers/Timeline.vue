@@ -55,13 +55,11 @@
                 <ul v-if="e.highlights?.length" class="mx-2 experience-points">
                   <li v-for="item in e.highlights" :key="item">{{ item }}</li>
                 </ul>
-                <span
-                  class="mx-2 badge p-2 mb-2"
-                  v-for="s in e.skills"
-                  :key="s"
-                  :class="{ 'bg-dark2': nightMode }"
-                  >{{ s }}</span
-                >
+                <div v-if="e.skills?.length" class="mx-2 d-flex flex-wrap gap-2">
+                  <span v-for="skill in e.skills" :key="skill" class="badge timeline-skill">
+                    {{ skill }}
+                  </span>
+                </div>
                 <p class="m-2"></p>
               </div>
             </li>
@@ -123,10 +121,24 @@ export default defineComponent({
   line-height: 1.5;
 }
 
-.badge {
-  background-color: rgb(211, 227, 233);
-  transition: all 0.5s;
-  font-weight: 500;
+.timeline-skill {
+  background-color: #e9f0f4;
+  border: 1px solid #d5e2e9;
+  border-radius: 6px;
+  color: #244054;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  line-height: 1.35;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  padding: 0.275rem 0.625rem;
+  white-space: normal;
+}
+
+.timeline-entry-dark .timeline-skill {
+  background-color: #2b404e;
+  border-color: #435a69;
+  color: #e0edf5;
 }
 
 .date {
@@ -212,7 +224,4 @@ ul.timeline > li:before {
   z-index: 400;
 }
 
-.bg-dark2 {
-  background-color: #3c4148 !important;
-}
 </style>

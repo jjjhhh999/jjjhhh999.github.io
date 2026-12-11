@@ -8,30 +8,30 @@
         'bg-dark3': nightMode,
       }"
     >
-      <div style="height: 480px;">
+      <div class="education-preview">
         <img
           class="card-img-top"
           :src="portfolio.pictures[0].img"
           :alt="$t('portfolio.coverAlt', { name: portfolio.name })"
         />
       </div>
-    </div>
-    <div class="text-center mt-2">
-      <button
-          href=""
-          class="btn-sm btn btn-outline-secondary no-outline"
-          @click.prevent="showModal"
-      >
-        {{ $t("common.viewDetails") }}
-      </button>
-      <button
-          href="#"
-          class="btn-sm btn btn-outline-secondary no-outline ms-4"
+      <div class="education-actions d-flex flex-wrap justify-content-center gap-2">
+        <button
+          type="button"
+          class="btn btn-sm btn-outline-secondary"
+          @click="showModal"
+        >
+          {{ $t("common.viewDetails") }}
+        </button>
+        <button
           v-if="portfolio.visit"
-          @click.prevent="open(portfolio.visit)"
-      >
-        {{ $t("common.viewWebsite") }}
-      </button>
+          type="button"
+          class="btn btn-sm btn-outline-secondary"
+          @click="open(portfolio.visit)"
+        >
+          {{ $t("common.viewWebsite") }}
+        </button>
+      </div>
     </div>
   </div>
 </template>
@@ -65,14 +65,23 @@ export default defineComponent({
 </script>
 
 <style scoped>
-img {
+.education-preview {
+  height: clamp(11rem, 32vh, 17rem);
+}
+
+.education-preview img {
   border-top-left-radius: 7px;
   border-top-right-radius: 7px;
   background-color: #fff;
+  display: block;
   height: 100%;
   object-fit: contain;
   padding: 0.75rem;
   width: 100%;
+}
+
+.education-actions {
+  padding: 0.75rem;
 }
 
 .img-div img {
@@ -109,7 +118,6 @@ div.img-div {
   border: none;
   box-shadow: 1px 1px 12px rgb(233, 233, 233);
   transition: all 0.5s;
-  height: 460px;
 }
 
 .pcard:hover {
@@ -124,7 +132,6 @@ div.img-div {
   background-color: #30363a !important;
   /* box-shadow: 1px 1px 12px rgb(53, 53, 53); */
   transition: all 0.5s;
-  height: 460px;
 }
 
 .pcard-dark:hover {
@@ -165,21 +172,24 @@ div.img-div {
   font-size: 13px;
 }
 
-.btn {
-  border-color: #669db3ff;
-  color: #669db3ff;
+.education-actions .btn {
+  --bs-btn-color: #315b70;
+  --bs-btn-border-color: #7699a8;
+  --bs-btn-hover-color: #fff;
+  --bs-btn-hover-bg: #315b70;
+  --bs-btn-hover-border-color: #315b70;
+  --bs-btn-active-color: #fff;
+  --bs-btn-active-bg: #315b70;
+  --bs-btn-active-border-color: #315b70;
+  min-height: 44px;
 }
 
-.btn:hover {
-  background-color: #669db3ff;
-  border-color: #669db3ff;
-  color: white;
-}
-
-.btn:focus {
-  background-color: #669db3ff;
-  border-color: #669db3ff;
-  color: white;
+.pcard-dark .education-actions .btn {
+  --bs-btn-color: #e0edf5;
+  --bs-btn-hover-bg: #244054;
+  --bs-btn-hover-border-color: #9abac8;
+  --bs-btn-active-bg: #244054;
+  --bs-btn-active-border-color: #9abac8;
 }
 
 .bg-dark3 {

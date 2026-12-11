@@ -11,7 +11,7 @@
           aria-describedby="project-modal-description"
           tabindex="-1"
           :class="{
-            'bg-light': !nightMode,
+            'bg-white': !nightMode,
             'bg-dark': nightMode,
             'text-light': nightMode,
           }"
@@ -61,14 +61,15 @@
 
               <div v-if="portfolio.technologies?.length" class="tech-stack">
                 <h3 class="detail-section-title">{{ $t("modal.techStack") }}</h3>
-                <span
-                  v-for="tech in portfolio.technologies"
-                  :key="tech"
-                  class="badge me-2 mb-2"
-                  :class="{ 'bg-dark4': nightMode }"
-                >
-                  {{ tech }}
-                </span>
+                <div class="d-flex flex-wrap gap-2">
+                  <span
+                    v-for="tech in portfolio.technologies"
+                    :key="tech"
+                    class="badge tech-badge"
+                  >
+                    {{ tech }}
+                  </span>
+                </div>
               </div>
             </div>
           </div>
@@ -222,12 +223,13 @@ a:hover {
 }
 
 .project-description {
-  background-color: rgba(102, 157, 179, 0.09);
-  border-left: 4px solid #669db3;
-  border-radius: 6px;
-  line-height: 1.7;
-  padding: 1rem 1.25rem;
+  color: #34434d;
+  line-height: 1.75;
   text-align: left;
+}
+
+.modal-container.text-light .project-description {
+  color: #d2dce4;
 }
 
 .project-description :deep(p) {
@@ -364,6 +366,26 @@ a:hover {
   margin-top: 0;
 }
 
+.tech-badge {
+  background-color: #e9f0f4;
+  border: 1px solid #d5e2e9;
+  border-radius: 6px;
+  color: #244054;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  line-height: 1.35;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  padding: 0.275rem 0.625rem;
+  white-space: normal;
+}
+
+.modal-container.text-light .tech-badge {
+  background-color: #2b404e;
+  border-color: #435a69;
+  color: #e0edf5;
+}
+
 @media screen and (max-width: 1200px) {
   .modal-container {
     width: 92vw;
@@ -379,10 +401,6 @@ a:hover {
   .modal-body {
     padding-left: 1rem !important;
     padding-right: 1rem !important;
-  }
-
-  .project-description {
-    padding: 0.85rem 1rem;
   }
 
   .project-description :deep(.architecture-grid) {
@@ -420,17 +438,6 @@ a:hover {
   font-weight: 400;
 }
 
-.badge {
-  background-color: rgb(211, 227, 233);
-  transition: all 0.5s;
-  font-weight: 500;
-}
-
-.badge:hover {
-  transition: all 0.5s;
-  box-shadow: 2px 2px 5px rgb(179, 179, 179);
-}
-
 .btn {
   border-color: #669db3ff;
   color: #669db3ff;
@@ -448,7 +455,4 @@ a:hover {
   color: white;
 }
 
-.bg-dark4 {
-  background-color: #494e55 !important;
-}
 </style>
