@@ -58,11 +58,58 @@ const portfolioTranslations = [
   },
   {
     name: "Enterprise Expense & E-Voucher Solution Productization",
-    description:
-      "Led a seven-person team—three back-end developers, three front-end developers, and one designer—to productize an enterprise expense and electronic voucher solution.<br><br>" +
-      "<strong>Leadership & Contribution</strong><br>Managed work and schedules through Jira, Confluence, and Slack. Designed and implemented the back-end architecture, authentication, query functions, CI/CD, infrastructure, and file storage.<br><br>" +
-      "<strong>Architecture & Delivery</strong><br>Designed the domain model, implemented Spring Security and JWT authentication, JPA mappings, and QueryDSL queries, and built automated delivery for AWS and on-premises environments.<br><br>" +
-      "<strong>External Integrations</strong><br>Integrated NAVER CLOVA OCR, Kakao Maps, exchange-rate data, and enterprise systems.",
+    description: `
+      <p>This project turned an expense and electronic voucher system into a product that handles evidence, vouchers, and expenses in one place. I led a seven-person team of three back-end developers, three front-end developers, and one designer. I designed a back end of 24 business domains, 104 entities, and 636 APIs, organized into domain packages with four layers.</p>
+
+      <h4>Team leadership and my areas</h4>
+      <p>I managed work and schedules through Jira, Confluence, and Slack and coordinated the back-end, front-end, and design work. My overall contribution was 40%. I designed and built the back-end architecture, authentication, query functions, CI/CD, infrastructure, and file storage myself, and developed the voucher entry, corporate card, master data, approval line, and document numbering features.</p>
+
+      <h4>Customer rules as configuration</h4>
+      <p>To avoid changing code for every customer, I moved expense and approval rules into per-company configuration. Business logic does not hard-code rules; it reads the company's rules when a document is submitted or approved.</p>
+      <div class="architecture-grid">
+        <div class="architecture-module">
+          <h5>Expense rules</h5>
+          <p class="module-purpose">About 50 options</p>
+          <ul>
+            <li>Submission deadline, required receipts and vendors</li>
+            <li>Payment month and day, holiday adjustment</li>
+            <li>Non-deductible industries, fuel, travel, and family-event expenses</li>
+          </ul>
+        </div>
+        <div class="architecture-module">
+          <h5>Approval rules</h5>
+          <p class="module-purpose">Review, delegation, proxy</p>
+          <ul>
+            <li>Sequential or parallel review</li>
+            <li>Delegated, post-approval, and proxy approval</li>
+            <li>Required approvers and approval delay</li>
+          </ul>
+        </div>
+        <div class="architecture-module">
+          <h5>Audit lines</h5>
+          <p class="module-purpose">Assigned by condition</p>
+          <ul>
+            <li>Form × cost center × amount range</li>
+            <li>Matching auditors appended to the approval line</li>
+          </ul>
+        </div>
+      </div>
+      <p class="architecture-note">Monthly closing by company and site and document numbering by company, date, and type are also configured. Every business record carries a company code so one system can serve several legal entities, and each type of master data has its own validator so invalid settings are not saved.</p>
+
+      <h4>From submission to confirmation</h4>
+      <p>I designed the flow so approval documents and vouchers change state together.</p>
+      <ol class="process-list">
+        <li><div><strong>Submission checks</strong>The submission period and approval line are checked against the expense rules, and submission is blocked if it exceeds the remaining budget for the account and cost center.</div></li>
+        <li><div><strong>Approval and review</strong>Review can be sequential or parallel; in parallel review, everyone at a stage must approve before it moves on. Proxy approval is accepted only within the configured period.</div></li>
+        <li><div><strong>Audit and confirmation</strong>When approval is complete, matching auditors are added automatically, and the voucher is confirmed after the audit.</div></li>
+        <li><div><strong>Rejection and resubmission</strong>On rejection or withdrawal, the voucher is saved to history and the budget it used is released. A resubmission goes up under a new approval number.</div></li>
+      </ol>
+
+      <h4>Cloud infrastructure and delivery</h4>
+      <p>I built the CI/CD pipeline with GitHub Actions, Docker Compose, and Docker Hub, set up development, production, and demo environments on AWS and on premises, and kept separate S3 buckets for production and demo. Neither the company nor I had prior AWS experience, so I studied for certification while building and running the demo system myself.</p>
+
+      <h4>External integrations</h4>
+      <p>I integrated NAVER CLOVA OCR for evidence recognition, Kakao Maps for location data, and exchange-rate data collection to cut down on manual expense entry.</p>`,
   },
   { name: "ILJIN Electric Electronic Voucher System", description: "I worked on ILJIN Electric's electronic voucher system, bringing expense evidence and voucher processing into one workflow." },
   { name: "Daewoo Lucoms After-Sales Service System", description: "I built request intake, status tracking, and automatic notifications for the after-sales team." },

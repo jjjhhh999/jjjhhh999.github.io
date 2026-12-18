@@ -16,7 +16,7 @@
             'text-light': nightMode,
           }"
         >
-          <div class="title1 px-4 pt-3">
+          <div class="modal-header-area px-4 pt-3">
             <h2 id="project-modal-title" class="modal-title">
               <a
                 v-if="portfolio.visit"
@@ -36,40 +36,68 @@
             >
               <i class="fas fa-times" aria-hidden="true"></i>
             </button>
-            <hr
-              class="my-1"
-              :class="{ pgray: !nightMode, 'bg-secondary': nightMode }"
-            />
           </div>
-          <div class="modal-body my-0 pb-0 px-4 pt-0">
-            <div
-              class="mb-2 date"
-              :class="{ 'text-light': nightMode, pbgray: nightMode }"
-            >
-              <span>{{ portfolio.date }} • {{ portfolio.category }}</span>
-            </div>
-            <div class="project-content">
-              <h3 class="detail-section-title">{{ $t("modal.overview") }}</h3>
-              <div id="project-modal-description" class="project-description">
-                <div v-html="portfolio.description"></div>
-              </div>
+          <div ref="modalBody" class="modal-body my-0 pb-0 px-4 pt-0">
+            <div class="project-layout">
+              <aside class="project-facts" :aria-label="$t('modal.summary')">
+                <dl class="fact-list">
+                  <div class="fact-item">
+                    <dt>{{ $t("modal.period") }}</dt>
+                    <dd>{{ portfolio.date }}</dd>
+                  </div>
+                  <div v-if="portfolio.category" class="fact-item">
+                    <dt>{{ $t("modal.field") }}</dt>
+                    <dd>{{ portfolio.category }}</dd>
+                  </div>
+                </dl>
 
-              <h3 class="detail-section-title">{{ $t("modal.screens") }}</h3>
-              <div class="project-gallery">
-                <Gallery :images="portfolio.pictures" />
-              </div>
+                <nav
+                  v-if="sections.length > 1"
+                  class="section-nav"
+                  :aria-label="$t('modal.contents')"
+                >
+                  <p class="fact-label">{{ $t("modal.contents") }}</p>
+                  <ol>
+                    <li v-for="section in sections" :key="section.id">
+                      <a
+                        :href="`#${section.id}`"
+                        @click.prevent="scrollToSection(section.id)"
+                        >{{ section.title }}</a
+                      >
+                    </li>
+                  </ol>
+                </nav>
 
-              <div v-if="portfolio.technologies?.length" class="tech-stack">
-                <h3 class="detail-section-title">{{ $t("modal.techStack") }}</h3>
-                <div class="d-flex flex-wrap gap-2">
-                  <span
-                    v-for="tech in portfolio.technologies"
-                    :key="tech"
-                    class="badge tech-badge"
-                  >
-                    {{ tech }}
-                  </span>
+                <div v-if="portfolio.technologies?.length" class="tech-stack">
+                  <p class="fact-label">{{ $t("modal.techStack") }}</p>
+                  <ul class="tech-list">
+                    <li
+                      v-for="tech in portfolio.technologies"
+                      :key="tech"
+                      class="tech-badge"
+                    >
+                      {{ tech }}
+                    </li>
+                  </ul>
                 </div>
+              </aside>
+
+              <div class="project-main">
+                <div
+                  id="project-modal-description"
+                  class="project-description"
+                  v-html="descriptionHtml"
+                ></div>
+
+                <section
+                  v-if="portfolio.pictures?.length"
+                  class="project-gallery"
+                >
+                  <h3 class="detail-section-title">
+                    {{ $t("modal.screens") }}
+                  </h3>
+                  <Gallery :images="portfolio.pictures" />
+                </section>
               </div>
             </div>
           </div>
@@ -125,6 +153,45 @@ export default defineComponent({
     },
   },
   emits: ["close"],
+  computed: {
+    sections(): { id: string; title: string }[] {
+      const matches = this.portfolio.description.matchAll(
+        /<h4[^>]*>([\s\S]*?)<\/h4>/gi,
+      );
+
+      return Array.from(matches, (match, index) => ({
+        id: `project-section-${index + 1}`,
+        title: match[1].replace(/<[^>]+>/g, "").trim(),
+      }));
+    },
+    descriptionHtml(): string {
+      let index = 0;
+
+      return this.portfolio.description.replace(/<h4(\s[^>]*)?>/gi, () => {
+        index += 1;
+        return `<h4 id="project-section-${index}">`;
+      });
+    },
+  },
+  methods: {
+    scrollToSection(id: string) {
+      const body = this.$refs.modalBody as HTMLElement | undefined;
+      const target = body?.querySelector<HTMLElement>(`#${id}`);
+
+      if (!body || !target) {
+        return;
+      }
+
+      body.scrollTo({
+        top:
+          body.scrollTop +
+          target.getBoundingClientRect().top -
+          body.getBoundingClientRect().top -
+          12,
+        behavior: "smooth",
+      });
+    },
+  },
 });
 </script>
 
@@ -163,10 +230,6 @@ a:hover {
   outline-offset: 2px;
 }
 
-.date {
-  font-size: 14px;
-  font-weight: 400;
-}
 .modal-mask {
   position: fixed;
   z-index: 9998;
@@ -208,28 +271,158 @@ a:hover {
   overflow-y: auto;
 }
 
-.project-content {
-  margin-top: 0.5rem;
+.modal-header-area {
+  border-bottom: 1px solid #e3e7ea;
+  font-size: 24px;
+  padding-bottom: 0.9rem;
+}
+
+.modal-container.text-light .modal-header-area {
+  border-color: #3a464e;
+}
+
+.modal-title {
+  font-size: 1.4rem;
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+.project-layout {
+  align-items: start;
+  display: grid;
+  gap: 2.5rem;
+  grid-template-columns: 240px minmax(0, 1fr);
+  padding: 1.5rem 0 1rem;
+}
+
+.project-facts {
+  font-size: 0.875rem;
+}
+
+.fact-list {
+  margin: 0 0 1.5rem;
+}
+
+.fact-item + .fact-item {
+  margin-top: 0.9rem;
+}
+
+.fact-item dt,
+.fact-label {
+  color: #6b7780;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  margin: 0 0 0.25rem;
+}
+
+.fact-item dd {
+  color: #1f2a30;
+  font-weight: 600;
+  margin: 0;
+}
+
+.section-nav {
+  border-top: 1px solid #e3e7ea;
+  margin-bottom: 1.5rem;
+  padding-top: 1.1rem;
+}
+
+.section-nav ol {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.section-nav li + li {
+  margin-top: 0.4rem;
+}
+
+.section-nav a {
+  color: #34434d;
+  line-height: 1.45;
+}
+
+.section-nav a:hover,
+.section-nav a:focus-visible {
+  color: #356d83;
+  text-decoration: underline;
+}
+
+.tech-stack {
+  border-top: 1px solid #e3e7ea;
+  padding-top: 1.1rem;
+}
+
+.tech-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.project-main {
+  max-width: 760px;
+  min-width: 0;
 }
 
 .detail-section-title {
-  font-size: 16px;
-  font-weight: 600;
-  margin: 1.5rem 0 0.65rem;
-}
-
-.detail-section-title:first-child {
-  margin-top: 0;
+  font-size: 1.05rem;
+  font-weight: 700;
+  margin: 0 0 0.8rem;
 }
 
 .project-description {
-  color: #34434d;
-  line-height: 1.75;
+  color: #2f3b42;
+  font-size: 0.975rem;
+  line-height: 1.8;
   text-align: left;
+  word-break: keep-all;
+}
+
+.project-description :deep(p:first-child) {
+  color: #1f2a30;
+  font-size: 1.05rem;
+  line-height: 1.75;
+  margin-bottom: 1.5rem;
+}
+
+.project-gallery {
+  border-top: 1px solid #e3e7ea;
+  margin-top: 2rem;
+  min-width: 0;
+  padding-top: 1.5rem;
 }
 
 .modal-container.text-light .project-description {
   color: #d2dce4;
+}
+
+.modal-container.text-light .project-description :deep(p:first-child),
+.modal-container.text-light .fact-item dd {
+  color: #f1f5f8;
+}
+
+.modal-container.text-light .fact-item dt,
+.modal-container.text-light .fact-label {
+  color: #a9b6bf;
+}
+
+.modal-container.text-light .section-nav a {
+  color: #d2dce4;
+}
+
+.modal-container.text-light .section-nav a:hover,
+.modal-container.text-light .section-nav a:focus-visible {
+  color: #9ecddd;
+}
+
+.modal-container.text-light .section-nav,
+.modal-container.text-light .tech-stack,
+.modal-container.text-light .project-gallery {
+  border-color: #3a464e;
 }
 
 .project-description :deep(p) {
@@ -237,10 +430,16 @@ a:hover {
 }
 
 .project-description :deep(h4) {
-  color: inherit;
-  font-size: 1.05rem;
+  color: #1f2a30;
+  font-size: 1.1rem;
   font-weight: 700;
-  margin: 1.6rem 0 0.8rem;
+  line-height: 1.45;
+  margin: 2.25rem 0 0.6rem;
+  scroll-margin-top: 1rem;
+}
+
+.modal-container.text-light .project-description :deep(h4) {
+  color: #f1f5f8;
 }
 
 .project-description :deep(h4:first-child) {
@@ -354,25 +553,13 @@ a:hover {
   color: #d0d7da;
 }
 
-.project-gallery {
-  min-width: 0;
-}
-
-.tech-stack {
-  margin-top: 1.5rem;
-}
-
-.tech-stack .detail-section-title {
-  margin-top: 0;
-}
-
 .tech-badge {
-  background-color: #e9f0f4;
-  border: 1px solid #d5e2e9;
-  border-radius: 6px;
-  color: #244054;
-  font-size: 0.8125rem;
-  font-weight: 600;
+  background-color: #f2f4f5;
+  border: 1px solid #e1e5e8;
+  border-radius: 4px;
+  color: #34434d;
+  font-size: 0.78rem;
+  font-weight: 500;
   line-height: 1.35;
   max-width: 100%;
   overflow-wrap: anywhere;
@@ -381,14 +568,58 @@ a:hover {
 }
 
 .modal-container.text-light .tech-badge {
-  background-color: #2b404e;
-  border-color: #435a69;
-  color: #e0edf5;
+  background-color: #2c353b;
+  border-color: #414c53;
+  color: #e0e7ec;
 }
 
 @media screen and (max-width: 1200px) {
   .modal-container {
     width: 92vw;
+  }
+}
+
+@media screen and (max-width: 900px) {
+  .project-layout {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+  }
+
+  .project-facts {
+    display: contents;
+  }
+
+  .fact-list {
+    border-bottom: 1px solid #e3e7ea;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem 2rem;
+    margin: 0;
+    order: 1;
+    padding-bottom: 1.25rem;
+  }
+
+  .modal-container.text-light .fact-list {
+    border-color: #3a464e;
+  }
+
+  .project-main {
+    order: 2;
+  }
+
+  .tech-stack {
+    font-size: 0.875rem;
+    order: 3;
+    width: 100%;
+  }
+
+  .fact-item + .fact-item {
+    margin-top: 0;
+  }
+
+  .section-nav {
+    display: none;
   }
 }
 
@@ -423,11 +654,6 @@ a:hover {
   font-size: 30px;
   font-weight: 500;
 }
-.title1 {
-  font-size: 24px;
-  font-weight: 400;
-}
-
 .title2 {
   font-size: 20px;
   font-weight: 400;

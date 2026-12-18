@@ -190,9 +190,11 @@ let info = {
               {img: require("./src/assets/portfolio/dorothy/9_파일관리.png")},
               {img: require("./src/assets/portfolio/dorothy/10_파일상세.png")},
               {img: require("./src/assets/portfolio/dorothy/11_챗봇화면.png")},
-              {img: require("./src/assets/portfolio/dorothy/12_교육훈련신청서.png")},
+              {img: require("./src/assets/portfolio/dorothy/12_질문답변.png")},
+              {img: require("./src/assets/portfolio/dorothy/12_참고자료.png")},
               {img: require("./src/assets/portfolio/dorothy/13_챗봇pdf.png")},
-              {img: require("./src/assets/portfolio/dorothy/14_교육훈련신청서 작성가이드.png")}
+              {img: require("./src/assets/portfolio/dorothy/14_교육훈련신청서 작성가이드.png")},
+              {img: require("./src/assets/portfolio/dorothy/15_챗봇시작화면.png")}
           ],
           technologies: ["Java 17", "Spring Boot 3.5", "Spring Security", "Spring Data JPA", "QueryDSL", "MariaDB", "Python 3.11", "FastAPI", "React 19", "TypeScript", "Vite", "JWT/JWKS", "EmbeddingGemma", "FAISS", "BM25", "RRF", "BGE Reranker", "Claude", "OpenAI", "Gemini", "Ollama", "OCR", "Docker", "Docker Compose"],
           category: "기업용 AI 챗봇 · RAG 검색",
@@ -265,12 +267,58 @@ let info = {
       date: "2024. 03 ~ 2025. 05",
       github: "",
       visit: "",
-      description: "기업의 증빙 관리, 전표 처리 및 경비 업무를 통합 지원하는 기업형 경비관리 전자전표 솔루션의 제품화 프로젝트입니다. 백엔드 3명, 프론트엔드 3명, 디자이너 1명으로 구성된 7인 팀에서 팀장을 맡았습니다.<br><br>" +
-          "<strong>팀 리딩 및 기여도</strong><br>Jira, Confluence, Slack을 기반으로 업무와 일정을 관리하고 백엔드·프론트엔드·디자인 간 협업을 조율했습니다. 프로젝트 전체 기여도는 40%이며, 아래의 백엔드 아키텍처·인증·조회 기능·CI/CD·인프라·파일 저장소 영역은 설계부터 구현까지 직접 담당했습니다(각 기여도 100%).<br><br>" +
-          "<strong>백엔드 아키텍처</strong><br>도메인 주도 설계(DDD)를 기반으로 백엔드 서비스와 데이터 모델 전반을 설계했습니다. Spring Boot와 Spring Security·JWT 기반 인증 체계를 구현하고, JPA(Hibernate) 연관관계 매핑과 QueryDSL 기반 동적 조회 기능을 개발했습니다.<br><br>" +
-          "<strong>클라우드 인프라 및 배포 자동화</strong><br>GitHub Actions, Docker Compose 및 Docker Hub 기반 CI/CD 파이프라인을 구축했습니다. AWS와 온프레미스에 개발·운영·데모 환경을 구성하고 운영을 자동화했으며, AWS S3 저장소를 운영용과 데모용으로 분리해 환경 간 파일을 안전하게 관리했습니다.<br><br>" +
-          "<strong>외부 서비스 연동</strong><br>NAVER CLOVA OCR을 활용한 증빙 인식, Kakao Maps API 기반 위치 정보 연동 및 환율 정보 크롤링 기능을 개발하여 경비 처리에 필요한 데이터 입력과 조회 과정을 개선했습니다.<br><br>" +
-          "<strong>AWS 도입 문제 해결</strong><br>회사와 개인 모두 AWS 도입 경험이 부족하고 참고할 내부 사례도 제한적인 상황이었습니다. AWS 기술 학습과 자격증 취득을 병행하고 실제 데모 시스템을 직접 구축·운영하며, 클라우드 인프라 도입에 필요한 설계와 운영 역량을 확보했습니다."
+      description: `
+          <p>기업의 증빙 관리, 전표 처리, 경비 업무를 한 시스템에서 지원하는 전자전표 솔루션을 제품으로 만든 프로젝트입니다. 백엔드 3명, 프론트엔드 3명, 디자이너 1명으로 구성된 7인 팀에서 팀장을 맡았습니다. 24개 업무 도메인, 104개 엔티티, 636개 API 규모의 백엔드를 도메인 단위 패키지와 4계층 구조로 설계했습니다.</p>
+
+          <h4>팀 리딩과 담당 영역</h4>
+          <p>Jira, Confluence, Slack으로 업무와 일정을 관리하고 백엔드·프론트엔드·디자인 간 협업을 조율했습니다. 프로젝트 전체 기여도는 40%이며, 백엔드 아키텍처·인증·조회 기능·CI/CD·인프라·파일 저장소는 설계부터 구현까지 직접 맡았습니다. 기능 중에서는 전표 작성, 법인카드, 기준정보, 결재선, 채번을 개발했습니다.</p>
+
+          <h4>고객사마다 다른 규정을 설정으로</h4>
+          <p>고객사를 구축할 때마다 코드를 고치지 않도록, 경비·결재 규정을 회사별 설정 데이터로 분리했습니다. 업무 로직은 규정을 코드에 고정하지 않고, 상신·결재 시점에 해당 회사의 규정을 조회해 검증합니다.</p>
+          <div class="architecture-grid">
+            <div class="architecture-module">
+              <h5>경비규정</h5>
+              <p class="module-purpose">약 50개 옵션</p>
+              <ul>
+                <li>상신 마감 기간, 영수증·거래처 필수 여부</li>
+                <li>지급월·지급일, 공휴일 지급일 조정</li>
+                <li>불공제 업종, 유류비·출장·경조금 사용 여부</li>
+              </ul>
+            </div>
+            <div class="architecture-module">
+              <h5>결재규정</h5>
+              <p class="module-purpose">합의·전결·대결</p>
+              <ul>
+                <li>순차·병렬 합의 선택</li>
+                <li>전결·후결·대결 허용 여부</li>
+                <li>결재자 필수 포함, 결재 지연일</li>
+              </ul>
+            </div>
+            <div class="architecture-module">
+              <h5>검인라인</h5>
+              <p class="module-purpose">조건별 자동 지정</p>
+              <ul>
+                <li>결재양식 × 코스트센터 × 금액 구간</li>
+                <li>조건에 맞는 검인자를 결재선 뒤에 자동 추가</li>
+              </ul>
+            </div>
+          </div>
+          <p class="architecture-note">회사·사업장별 월 마감(회계기간)과 회사·일자·유형별 문서번호 채번도 설정으로 관리했습니다. 모든 업무 데이터에 회사코드를 두어 한 시스템에서 여러 법인을 운영할 수 있게 했고, 기준정보마다 Validator를 두어 잘못된 설정이 저장되지 않도록 했습니다.</p>
+
+          <h4>상신부터 확정까지</h4>
+          <p>결재 문서와 전표의 상태가 함께 움직이도록 흐름을 설계했습니다.</p>
+          <ol class="process-list">
+            <li><div><strong>상신 검증</strong>경비규정의 상신 기간과 결재선을 확인하고, 계정·코스트센터별 잔여 예산을 넘으면 상신을 막습니다.</div></li>
+            <li><div><strong>결재와 합의</strong>합의는 순차·병렬 중 고를 수 있고, 병렬은 같은 단계가 모두 승인해야 다음 단계로 넘어갑니다. 대결은 설정한 기간 안에서만 인정합니다.</div></li>
+            <li><div><strong>검인과 확정</strong>결재가 끝나면 조건에 맞는 검인자를 자동으로 붙이고, 검인을 마치면 전표가 확정됩니다.</div></li>
+            <li><div><strong>반려와 재기안</strong>반려·회수되면 그 시점의 전표를 이력으로 남기고 사용한 예산을 되돌립니다. 재기안하면 새 결재번호로 문서를 다시 올립니다.</div></li>
+          </ol>
+
+          <h4>클라우드 인프라와 배포 자동화</h4>
+          <p>GitHub Actions, Docker Compose, Docker Hub로 CI/CD 파이프라인을 구축했습니다. AWS와 온프레미스에 개발·운영·데모 환경을 구성했고, AWS S3 저장소를 운영용과 데모용으로 나눠 환경 간 파일을 분리했습니다. 회사와 저 모두 AWS 도입 경험이 부족한 상황이어서, 자격증 공부를 병행하면서 데모 시스템을 직접 구축하고 운영했습니다.</p>
+
+          <h4>외부 서비스 연동</h4>
+          <p>NAVER CLOVA OCR로 증빙을 인식하고, Kakao Maps API로 위치 정보를 연동했으며, 환율 정보를 수집하는 기능을 개발해 경비 입력과 조회를 줄였습니다.</p>`
     },
     {
       name: "일진전기 전자전표 시스템 구축",
